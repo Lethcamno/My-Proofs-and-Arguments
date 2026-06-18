@@ -1,0 +1,164 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{3d,calc}
+
+\begin{document}
+\title{A New Derivation of Faulhaber's Formula}
+\author{Alexandros Vazouras}
+\maketitle
+
+Faulhaber's formula is a closed-form expression which allows one to calculate the sum \( \sum_1^ni^k \) for any fixed integers \( k \) and \( n \). A new method of recursively deriving Faulhaber's formula for particular values of \( k \) is presented which argues that 
+
+\[ \sum_{i=1}^{n}i^k = n \sum_{i=1}^{n}i^{k-1} - \sum_{m = 1}^{n-1}\sum_{i=1}^{m}i^{k-1} \]
+
+Though one can verify this equation through induction, discovering it came via some geometrical considerations which are explained below. Since I do not yet know how to find a closed form expression of the \( \sum_{m = 1}^{n}\sum_{i=1}^{m}i^{k-1}  \) term I cannot use the above expression to derive Faulhaber's formula, though I do not doubt that it is possible to do so.
+
+\bigskip
+
+I was first turned to the problem after considering whether there was a general formula for all those sums of the form \( \sum_1^ni^k \) which one tends to be asked to evaluate in introductory calculus texts, when one is introduced to the cumbersome way of evaluating the areas of parabolic segments defined by functions of the form \( x^k, k \in \mathbb{N} \). I recalled the story of how the young Gauss solved the problem for \( k = 1 \) by noticing the symmetry that could be formed by pairing the \( i \)th term in \( \sum_1^ni^k \) with the \( (n+1)-i \)th term. This solution has a geometrical flavour, in that you take the \( n \)-tuple representing the sum, make a copy of it, flip it about, and voila, the sum \( \frac{n(n+1)}{2} \) falls out, and so I wondered, what if the solution to the problem for larger values of \( k \) also had a geometrical flavour?
+
+\bigskip
+
+Consider the sum \( \sum_{1}^{n}i^2 \), what visual interpretation could we provide it with? Well, the square of a number \( n \) is just a sum of \( n \) terms, each term being equal to \( n \). If we were to treat each term in the sum as a ``pillar'', then the sum would form a triangle of height and length \( n \), looking like so:
+
+\bigskip
+
+% Triangle of pillars representing sum_{i=1}^{n} i^2, here n=4
+% Each column i has i unit squares stacked vertically.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  % For i=1..4, draw i unit squares stacked at x-position (i-1)
+  \foreach \i in {1,2,3,4} {
+    \foreach \j in {1,...,\i} {
+      \draw[fill=gray!30] (\i-1, \j-1) rectangle ++(1,1);
+    }
+  }
+  % Labels
+  \foreach \i in {1,2,3,4} {
+    \node[below] at (\i-0.5,-0.1) {$\i$};
+  }
+  \node[left] at (-0.1,2) {pillars};
+\end{tikzpicture}
+\end{center}
+
+\bigskip
+
+We calculate the sum of each term in the triangle, and thereby evaluate \( \sum_{1}^{n}i^2 \), by noticing that the base of the triangle equals \( \sum_{1}^{n}i \), and that as we move up the triangle's horizontal layers, we remove a term from the sum \( \sum_{1}^{n}i^2 \), such that \( \sum_{1}^{n}i^2 = n \sum_{1}^{n}i - \sum_{m = 1}^{n-1}\sum_{i=1}^{m}i  \), or put another way, \( \sum_{1}^{n}i^2 \) equals \( n \) copies of the sum \( \sum_{1}^{n}i \), which obviously form a square of height and width \( n \), minus all the partial sums from \( 1 \) to \( n-1 \), from which the triangle appears.
+
+\bigskip
+
+One may express the concern that this is dandy, but that we may run into a problem with higher values of \( k \). This did not end up being the case, and proving the case for \( k = 4 \) gives us a justification for why it works in general, as we shall see.
+
+\bigskip
+
+We proceed by the same method, asking what visual representation we can ascribe to \( \sum_{1}^{n}i^3 \). The answer is ``squares'' of numbers, since if \( i^2 \) represents a pillar, \( i^3 \) represents \( i \) copies of that pillar of height \( i \).
+
+\bigskip
+
+% Squares of side 1, 2, 3, placed side by side (one of each), representing sum i^3 for n=3.
+% Fixed: one square of each size, not multiple copies.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \pgfmathsetmacro{\xoffset}{0}
+  \foreach \n in {1,2,3} {
+    \draw[fill=gray!\n0] (\xoffset,0) rectangle ++(\n,\n);
+    \node at (\xoffset+0.5*\n, 0.5*\n) {\small $\n{\times}\n$};
+    \pgfmathsetmacro{\xoffset}{\xoffset+\n+0.4}
+    \xdef\xoffset{\xoffset}
+  }
+\end{tikzpicture}
+\end{center}
+
+\bigskip
+
+We can line up these squares like a pyramid on its side, and we can proceed to verify that \( \sum_{i=1}^{n}i^3 = n \sum_{i=1}^{n}i^{2} - \sum_{m = 1}^{n-1}\sum_{i=1}^{m}i^{2} \) by noticing that this row of \( n \) squares is formed by taking \( n \) triangles of the type discussed above, lining them up together to form a prism of height, width, and length \( n \), and then subtracting pillar \( 1 \) from the second triangle, pillars \( 1 \) and \( 2 \) (i.e.\ \( 1^2+2^2 \)) from the third, and finally pillars \( 1 \) to \( n-1 \) from triangle \( n \) in the prism.
+
+\bigskip
+
+We proceed to the aforementioned final case we have to check. It should be clear now that the visual representation of \( \sum_{1}^{n}i^4 \) consists of a row of cubes (what else would be formed by taking \( i \) copies of sheets of height and width \( i \)?). If we take our previous representation of \( \sum_1^n i^3 \) as a row of squares and turn each square 90 degrees in the same direction, we get the following object --- a row of cubes drawn in isometric projection, with cube $i$ having side length $i$:
+
+\bigskip
+
+% Row of squares of side 1, 2, 3, all with their bottom edge on the same baseline.
+% These represent the "cubes" i^3, i.e. the squares that form each slice.
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  % gap between squares
+  \pgfmathsetmacro{\xpos}{0}
+  \foreach \n in {1,2,3} {
+    \draw[fill=gray!30] (\xpos,0) rectangle ++(\n,\n);
+    \node[below] at (\xpos+0.5*\n,-0.1) {\small $\n^3$};
+    \pgfmathsetmacro{\xpos}{\xpos+\n+0.5}
+    \xdef\xpos{\xpos}
+  }
+  % draw the shared baseline
+  \draw[thick] (-0.1,0) -- (\xpos-0.1,0);
+\end{tikzpicture}
+\end{center}
+
+\bigskip
+
+By now it should be clear what's coming. We can see that our row of \( n \) cubes is formed by taking what is now a ``staircase'', formed by lining up \( n \) copies of our rotated row of squares, and subtracting square \( 1 \) from the second row of squares, square \( 1 \) and \( 2 \) from the third, etc.\ all the way until we are left with our row of cubes, thereby demonstrating that \( \sum_{i=1}^{n}i^4 = n \sum_{i=1}^{n}i^{3} - \sum_{m = 1}^{n-1}\sum_{i=1}^{m}i^{3} \).
+
+\bigskip
+
+% The "staircase" of squares (top-down view) showing how n copies of the row of squares
+% are stacked, each shifted by one step, illustrating sum_{m=1}^{n} sum_{i=1}^{m} i^3.
+% Here n=3: row 1 has square of side 1; row 2 has squares of side 1,2; row 3 has 1,2,3.
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  % Row k (k=1,2,3) contains squares of side 1..k, offset vertically by k*(max_size+gap)
+  \pgfmathsetmacro{\gap}{0.3}
+  \pgfmathsetmacro{\rowgap}{0.5}
+  \foreach \k in {1,2,3} {
+    \pgfmathsetmacro{\ybase}{(\k-1)*(3+\rowgap)}  % vertical offset for row k
+    \pgfmathsetmacro{\xpos}{0}
+    \foreach \i in {1,...,\k} {
+      \draw[fill=gray!\i0] (\xpos,\ybase) rectangle ++(\i,\i);
+      \pgfmathsetmacro{\xpos}{\xpos+\i+\gap}
+      \xdef\xpos{\xpos}
+    }
+    \node[right] at (\xpos+0.2, \ybase+0.5*\k) {\small row $\k$};
+  }
+  \node[below] at (3,-0.3) {\small (staircase of rows of squares, each row $k$ contains squares $1^2,\ldots,k^2$)};
+\end{tikzpicture}
+\end{center}
+
+\bigskip
+
+Having demonstrated the truth of the case \( k = 4 \), we can now generalise by noticing that for \( k = 5 \), the geometrical interpretation corresponds to new kinds of staircases, where at each \( i \)th ``step'' of the staircase there are now \( i \) times as many cubes. So if we imagine a staircase formed from \( n \) copies of our cubical staircase (i.e.\ \( n \) copies of the geometrical representation of \( \sum_{1}^{n}i^4 \)), and if we subtract the partial terms of \( \sum_{1}^{n}i^4 \) from this new creation, we get the geometric interpretation of \( \sum_{1}^{n}i^5 \):
+
+\bigskip
+
+% Staircase for k=5: row k contains k copies of the k×k square (representing i^4 objects).
+% Row 1: one 1x1. Row 2: two 2x2s. Row 3: three 3x3s.
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+  % Row 1: one 1x1 square. ybase=0.
+  \draw[fill=gray!30] (0,0) rectangle ++(1,1);
+  \draw[thick] (-0.1,0) -- (1.1,0);
+  \node[right] at (1.3, 0.5) {\small $1$ copy of $1^4$};
+
+  % Row 2: two 2x2 squares. ybase = 1 + 0.7 = 1.7.
+  \draw[fill=gray!30] (0,1.7) rectangle ++(2,2);
+  \draw[fill=gray!30] (2.4,1.7) rectangle ++(2,2);
+  \draw[thick] (-0.1,1.7) -- (4.6,1.7);
+  \node[right] at (4.8, 2.7) {\small $2$ copies of $2^4$};
+
+  % Row 3: three 3x3 squares. ybase = 1.7 + 2 + 0.7 = 4.4.
+  \draw[fill=gray!30] (0,4.4) rectangle ++(3,3);
+  \draw[fill=gray!30] (3.4,4.4) rectangle ++(3,3);
+  \draw[fill=gray!30] (6.8,4.4) rectangle ++(3,3);
+  \draw[thick] (-0.1,4.4) -- (9.9,4.4);
+  \node[right] at (10.1, 5.9) {\small $3$ copies of $3^4$};
+\end{tikzpicture}
+\end{center}
+
+\bigskip
+
+That this line of reasoning applies to cases \( k > 5 \) became clear when I saw that the geometrical arguments used to demonstrate cases \( k = 2 \) to \( k = 5 \) can be used repeatedly and cyclically (i.e. to demonstrate the validity of \( k = 5 \) we use the same method which we employed to go from \( k = 3 \) to \( k = 4 \), and to demonstrate \( k = 6 \) we use the same method as we did to demonstrate the veracity of \( k = 3 \) from \( k = 2 \), etc.) to demonstrate that the formula holds for all cases \( k > 5 \), which led me to check whether \( \sum_{i=1}^{n}i^k = n \sum_{i=1}^{n}i^{k-1} - \sum_{m = 1}^{n-1}\sum_{i=1}^{m}i^{k-1} \) was true by induction.
+
+\end{document}
